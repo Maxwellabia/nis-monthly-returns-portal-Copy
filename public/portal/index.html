@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#16783a">
+<title>NIS Monthly Returns Portal</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="crest">NIS</div>
+      <div><strong>NIGERIA IMMIGRATION SERVICE</strong><small>MONTHLY RETURNS PORTAL</small></div>
+    </div>
+<div class="role-switch" id="roleDisplay">
+  <label>Signed in as</label>
+  <span id="portalUserRole">Checking account...</span>
+</div>
+      <button class="nav-link active" data-view="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav-link" data-view="profile"><span>▣</span> Business Profile</button>
+      <button class="nav-link" data-view="quota"><span>▤</span> Expatriate Quota</button>
+      <button class="nav-link" data-view="returns"><span>▧</span> Monthly Returns</button>
+      <button class="nav-link" data-view="messages"><span>✉</span> Messages <i id="messageCount" class="count">2</i></button>
+      <button class="nav-link admin-only" data-view="review"><span>☷</span> Review Submissions</button>
+      <button class="nav-link admin-only" data-view="reports"><span>▥</span> Statistics & Reports</button>
+      <button class="nav-link" data-view="support"><span>◉</span> Contact Support</button>
+    </nav>
+    <div class="sidebar-foot"><span class="online-dot"></span> Demonstration environment<br><small>Prototype data is stored in this browser.</small></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+      <div class="crumb" id="crumb">Company | Dashboard</div>
+      <div class="top-actions">
+        <button class="support-btn" data-goto="support">✉ <span>Contact Support</span></button>
+        <button class="pebec-btn" id="reportIssue">⚑ <span>Report an Issue</span></button>
+        <button class="icon-btn" data-goto="messages" aria-label="Messages">▤</button>
+        <div class="avatar" title="Demo user">CU</div>
+      </div>
+    </header>
+
+    <section class="page" id="dashboardView">
+      <div class="welcome-row">
+        <div><p class="eyebrow">NIGERIA IMMIGRATION SERVICE</p><h1 id="welcomeTitle">Monthly Reporting</h1><p class="muted" id="welcomeSub">Upload and manage your monthly expatriate status and statistical returns.</p></div>
+        <div class="summary-pills"><div class="pill submitted">✓ <b id="submittedCount">0</b> Submitted</div><div class="pill pending">◷ <b id="pendingCount">12</b> Pending</div></div>
+      </div>
+      <div class="notice"><span>ⓘ</span><div><b>Monthly compliance reminder</b><p>Submit the required expatriate and Nigerian understudies data together with the monthly report for each reporting period.</p></div></div>
+      <div class="section-head"><div><h2>Monthly Returns</h2><p class="muted">Select a reporting month to upload a return.</p></div><span class="legend"><i class="legend-green"></i> Submitted <i class="legend-amber"></i> Ready for upload</span></div>
+      <div class="month-grid" id="monthGrid"></div>
+    </section>
+
+    <section class="page hidden" id="profileView">
+      <div class="page-heading"><div><p class="eyebrow">COMPANY ACCOUNT</p><h1>Business Profile</h1><p class="muted">Maintain the company information associated with your NIS account.</p></div><button class="primary" id="editProfile">Edit Profile</button></div>
+      <div class="panel">
+        <div class="panel-title">Registered business information <span class="status-tag amber">Verification pending</span></div>
+        <div class="profile-grid">
+          <div><label>Company name</label><strong id="profileCompany">ABC Energy Services Limited</strong></div>
+          <div><label>RC / Registration number</label><strong>RC [SAMPLE-00001]</strong></div>
+          <div><label>Business email</label><strong>company@example.com</strong></div>
+          <div><label>Phone number</label><strong>+234 [sample number]</strong></div>
+          <div><label>Registered address</label><strong>Abuja, FCT, Nigeria</strong></div>
+          <div><label>NIS company reference</label><strong> NIS-CMP-[SAMPLE]</strong></div>
+        </div>
+        <p class="small muted">Sample profile details only. Replace with verified company records during implementation.</p>
+      </div>
+    </section>
+
+    <section class="page hidden" id="quotaView">
+      <div class="page-heading"><div><p class="eyebrow">EMPLOYMENT & QUOTA</p><h1>Expatriate Quota</h1><p class="muted">View your company's expatriate quota information.</p></div></div>
+      <div class="stats-row"><div class="stat-card"><span>Approved quota positions</span><b>—</b><small>Connect official quota records</small></div><div class="stat-card"><span>Occupied positions</span><b>—</b><small>Based on verified records</small></div><div class="stat-card"><span>Available positions</span><b>—</b><small>Calculated from approved quota</small></div></div>
+      <div class="panel"><h3>Quota information</h3><p class="muted">The prototype does not contain official quota records. In the live NIS system, this section should display approved positions, expatriate details, validity dates and utilisation after integration with authorised NIS records.</p></div>
+    </section>
+
+    <section class="page hidden" id="returnsView">
+      <div class="page-heading"><div><p class="eyebrow">SUBMISSION HISTORY</p><h1>Monthly Returns</h1><p class="muted">Review the reporting status of each month.</p></div></div>
+      <div class="panel table-panel"><div class="table-toolbar"><input id="companyReturnSearch" placeholder="Search reporting month..." aria-label="Search reporting month"><select id="companyStatusFilter" aria-label="Filter by status"><option value="all">All statuses</option><option>Submitted</option><option>Pending</option><option>Queried</option><option>Approved</option></select></div><div class="table-wrap"><table><thead><tr><th>Reporting period</th><th>B1 records</th><th>B2 records</th><th>B3/B4</th><th>Status</th><th>Action</th></tr></thead><tbody id="companyReturnsTable"></tbody></table></div></div>
+    </section>
+
+    <section class="page hidden" id="messagesView">
+      <div class="page-heading"><div><p class="eyebrow">COMMUNICATION CENTRE</p><h1>Messages & Notifications</h1><p class="muted">View notices and communicate with the NIS returns desk.</p></div></div>
+      <div class="panel message-panel"><div class="message-item"><div class="message-icon">NIS</div><div><b>Monthly returns portal</b><p>Welcome to the NIS Monthly Returns Portal demonstration.</p><small>System notice · Sample</small></div></div><div class="message-item"><div class="message-icon amber-bg">!</div><div><b>Submission requirements</b><p>Ensure the expatriate data, understudies data and monthly report are included before submitting.</p><small>Compliance reminder · Sample</small></div></div><form id="messageForm" class="message-compose"><label for="messageText">New message to NIS</label><textarea id="messageText" required placeholder="Write your enquiry or message..."></textarea><button class="primary">Send message</button></form><div id="messageFeedback" class="small muted" aria-live="polite"></div></div>
+    </section>
+
+    <section class="page hidden" id="reviewView">
+      <div class="welcome-row admin-welcome"><div><p class="eyebrow">NIS INTERNAL WORKSPACE</p><h1>Returns Administration</h1><p class="muted">Monitor company submissions and manage the review workflow.</p></div><div class="summary-pills"><div class="pill submitted"><b id="adminSubmitted">0</b> Submitted</div><div class="pill pending"><b id="adminPending">0</b> Awaiting review</div></div></div>
+      <div class="stats-row"><div class="stat-card"><span>Total submissions</span><b id="adminTotal">0</b><small>Across this browser demo</small></div><div class="stat-card"><span>Awaiting review</span><b id="adminAwaiting">0</b><small>Submitted returns</small></div><div class="stat-card"><span>Queried returns</span><b id="adminQueried">0</b><small>Require company action</small></div></div>
+      <div class="panel table-panel"><div class="table-toolbar"><input id="adminSearch" placeholder="Search company or month..." aria-label="Search submissions"><select id="adminFilter" aria-label="Filter submissions"><option value="all">All statuses</option><option>Submitted</option><option>Queried</option><option>Approved</option></select></div><div class="table-wrap"><table><thead><tr><th>Company</th><th>Period</th><th>Submitted</th><th>Files</th><th>Status</th><th>Review action</th></tr></thead><tbody id="adminTable"></tbody></table></div></div>
+    </section>
+
+    <section class="page hidden" id="reportsView">
+      <div class="page-heading"><div><p class="eyebrow">PLANNING, RESEARCH & STATISTICS</p><h1>Statistics & Reports</h1><p class="muted">Overview of returns captured in this demonstration.</p></div><button class="secondary" id="exportCsv">Export submissions CSV</button></div>
+      <div class="stats-row"><div class="stat-card"><span>Companies represented</span><b id="reportCompanies">0</b></div><div class="stat-card"><span>Returns submitted</span><b id="reportSubmitted">0</b></div><div class="stat-card"><span>Returns approved</span><b id="reportApproved">0</b></div></div>
+      <div class="panel"><h3>Reporting coverage</h3><p class="muted">Live production reports should aggregate verified expatriate and understudies records by month, nationality, sector, state, quota category and other NIS-approved statistical dimensions. This prototype counts only demonstration submissions.</p><div id="reportBars" class="bar-list"></div></div>
+    </section>
+
+    <section class="page hidden" id="supportView">
+      <div class="page-heading"><div><p class="eyebrow">HELP DESK</p><h1>Contact Support</h1><p class="muted">Send an enquiry about the monthly returns process.</p></div></div>
+      <div class="panel support-panel"><form id="supportForm"><div class="form-grid"><div><label for="supportName">Name</label><input id="supportName" required placeholder="Your full name"></div><div><label for="supportEmail">Email</label><input id="supportEmail" type="email" required placeholder="you@company.com"></div><div class="full"><label for="supportSubject">Subject</label><input id="supportSubject" required placeholder="What do you need help with?"></div><div class="full"><label for="supportBody">Message</label><textarea id="supportBody" required placeholder="Describe your enquiry..."></textarea></div></div><button class="primary">Submit enquiry</button><p id="supportFeedback" class="small muted" aria-live="polite"></p></form></div>
+    </section>
+
+    <footer>© 2026 Nigeria Immigration Service · Monthly Returns Portal <span>Prototype — not an official live NIS service</span></footer>
+  </main>
+</div>
+
+<div class="modal-backdrop hidden" id="uploadModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="close" id="closeModal" aria-label="Close">×</button>
+    <div class="modal-heading"><span class="upload-symbol">⇧</span><div><h2 id="modalTitle">Upload Monthly Return</h2><p class="muted">Reporting period: <b id="modalMonth"></b></p></div></div>
+    <form id="directReturnForm">
+      <div class="official-forms-note">Complete the four NIS/CAR returns directly in this portal. B3 and B4 summaries are calculated from the information entered below. Review each section before generating the completed return.</div>
+      <div class="return-tabs" role="tablist" aria-label="NIS return forms">
+        <button type="button" class="return-tab active" data-tab="b1">B1 · Expatriates</button>
+        <button type="button" class="return-tab" data-tab="b2">B2 · Quota & understudies</button>
+        <button type="button" class="return-tab" data-tab="b3">B3 · Summary</button>
+        <button type="button" class="return-tab" data-tab="b4">B4 · Nationality</button>
+      </div>
+      <section class="entry-section active" id="entryB1">
+        <h3>NIS/CAR/B1 — Returns on Expatriates</h3>
+        <p class="muted small">Enter one row for each expatriate in the service of the organization during this reporting month.</p>
+        <div class="entry-grid">
+          <div><label for="b1Name">Full name *</label><input id="b1Name" placeholder="Expatriate full name"></div>
+          <div><label for="b1Sex">Sex *</label><select id="b1Sex"><option value="">Select</option><option>Male</option><option>Female</option></select></div>
+          <div><label for="b1Dob">Date of birth</label><input id="b1Dob" type="date"></div>
+          <div><label for="b1Nationality">Nationality *</label><input id="b1Nationality" placeholder="Nationality"></div>
+          <div><label for="b1Passport">Passport number</label><input id="b1Passport" placeholder="Passport number"></div>
+          <div><label for="b1Arrival">First arrival in Nigeria</label><input id="b1Arrival" type="date"></div>
+          <div><label for="b1Cer">CERPAC number</label><input id="b1Cer" placeholder="CERPAC number"></div>
+          <div><label for="b1Quota">Quota position</label><input id="b1Quota" placeholder="Approved quota position"></div>
+          <div><label for="b1Status">Immigration status (RP, TWP or visitor/business pass)</label><select id="b1Status"><option value="">Select status</option><option>Residence Permit Form A</option><option>Residence Permit Form B</option><option>ECOWAS Residence Card</option><option>Temporary Work Permit</option><option>Visiting Business Visa</option><option>Other / not specified</option></select></div>
+          <div><label for="b1Issued">Date issued</label><input id="b1Issued" type="date"></div>
+          <div><label for="b1Expiry">Expiry date</label><input id="b1Expiry" type="date"></div>
+          <div><label for="b1Location">Location / travel</label><input id="b1Location" placeholder="Location or travel details"></div>
+        </div>
+        <div class="entry-actions"><button type="button" class="secondary" id="addExpat">＋ Add expatriate to B1</button></div>
+        <div class="table-wrap entry-table"><table><thead><tr><th>Name</th><th>Sex</th><th>Nationality</th><th>Passport</th><th>Quota position</th><th>Action</th></tr></thead><tbody id="b1Rows"><tr><td colspan="6" class="empty-row">No expatriates added yet.</td></tr></tbody></table></div>
+        <div class="entry-nav"><button type="button" class="primary" data-next="b2">Continue to B2 →</button></div>
+      </section>
+      <section class="entry-section" id="entryB2">
+        <h3>NIS/CAR/B2 — Utilization of Approved Expatriate Quota and Nigerian Under-studies</h3>
+        <div class="entry-grid">
+          <div><label for="b2Position">Approved expatriate quota position *</label><input id="b2Position" placeholder="Quota position"></div>
+          <div><label for="b2Reference">Reference number and date granted</label><input id="b2Reference" placeholder="Reference number / date"></div>
+          <div><label for="b2Granted">Number granted *</label><input id="b2Granted" type="number" min="0" value="0"></div>
+          <div><label for="b2Years">For how many years</label><input id="b2Years" placeholder="Duration"></div>
+          <div><label for="b2Utilised">Number utilised *</label><input id="b2Utilised" type="number" min="0" value="0"></div>
+          <div><label for="b2Expiry">Date to expire</label><input id="b2Expiry" type="date"></div>
+        </div>
+        <p class="small muted">Add the Nigerian understudy or understudies associated with the expatriate quota position.</p>
+        <div class="entry-grid">
+          <div><label for="b2ExpName">Expatriate occupying quota position</label><input id="b2ExpName" placeholder="Expatriate name"></div>
+          <div><label for="b2UnderName">Nigerian understudy name</label><input id="b2UnderName" placeholder="Understudy name"></div>
+          <div><label for="b2UnderQual">Understudy qualification</label><input id="b2UnderQual" placeholder="Qualification"></div>
+        </div>
+        <div class="entry-actions"><button type="button" class="secondary" id="addQuota">＋ Add quota / understudy record</button></div>
+        <div class="table-wrap entry-table"><table><thead><tr><th>Quota position</th><th>Granted</th><th>Utilised</th><th>Unused</th><th>Expatriate</th><th>Understudy</th><th>Qualification</th><th>Action</th></tr></thead><tbody id="b2Rows"><tr><td colspan="8" class="empty-row">No quota records added yet.</td></tr></tbody></table></div>
+        <div class="entry-nav"><button type="button" class="secondary" data-prev="b1">← Back to B1</button><button type="button" class="primary" data-next="b3">Continue to B3 →</button></div>
+      </section>
+      <section class="entry-section" id="entryB3">
+        <h3>NIS/CAR/B3 — Summary of Utilization of Approved Expatriate Quota</h3>
+        <p class="muted small">The first two sections are calculated from B1 and B2 entries. Complete the Nigerian employee figures and the person making the returns.</p>
+        <div class="generated-summary" id="b3AutoSummary"></div>
+        <div class="entry-grid">
+          <div><label for="b3Senior">Nigerians in senior / managerial positions</label><input id="b3Senior" type="number" min="0" value="0"></div>
+          <div><label for="b3Middle">Nigerians in middle managerial positions</label><input id="b3Middle" type="number" min="0" value="0"></div>
+          <div><label for="b3Junior">Nigerians in junior level positions</label><input id="b3Junior" type="number" min="0" value="0"></div>
+          <div><label for="b3Name">Person making these returns — Name *</label><input id="b3Name" placeholder="Full name"></div>
+          <div><label for="b3Position">Position *</label><input id="b3Position" placeholder="Official position"></div>
+          <div><label for="b3Date">Date of return *</label><input id="b3Date" type="date"></div>
+        </div>
+        <div class="entry-nav"><button type="button" class="secondary" data-prev="b2">← Back to B2</button><button type="button" class="primary" data-next="b4">Continue to B4 →</button></div>
+      </section>
+      <section class="entry-section" id="entryB4">
+        <h3>NIS/CAR/B4 — Summary of Expatriates by Nationality</h3>
+        <p class="muted small">Nationality totals are generated automatically from the expatriates entered in B1. Review the figures before submission.</p>
+        <div class="generated-summary" id="b4AutoSummary"></div>
+        <div class="entry-nav"><button type="button" class="secondary" data-prev="b3">← Back to B3</button><button type="button" class="primary" id="previewReturn">Preview generated forms</button></div>
+      </section>
+      <div class="form-note">Demonstration only: information is stored in this browser. Do not enter real passport, CERPAC or other personal data until secure NIS authentication, server storage, access controls and data protection safeguards are implemented.</div>
+      <div class="modal-actions"><button type="button" class="secondary" id="cancelUpload">Cancel</button><button class="primary" id="submitDirectReturn">Submit Monthly Return</button></div>
+      <p id="uploadError" class="error" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "NIS Monthly Returns Portal",
+  "short_name": "NIS Returns",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f7f8",
+  "theme_color": "#16783a",
+  "description": "Demonstration portal for company monthly expatriate status and statistical returns."
+}
