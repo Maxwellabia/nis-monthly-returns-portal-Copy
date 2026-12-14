@@ -2,8 +2,8 @@
 @import "tailwindcss";
 
 :root {
-  --nis-green: #063b2b;
-  --nis-green-light: #0b5a40;
+  --nis-green: #16783a;
+--nis-green-light: #218542;
   --nis-background: #f4f7f5;
   --nis-white: #ffffff;
   --nis-text: #24332c;
